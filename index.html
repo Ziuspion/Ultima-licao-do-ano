@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fc">
+  <title>Pulso CLP • Desafio da fábrica</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script defer src="fabrica.js"></script>
+  <script defer src="jogo.js"></script>
+</head>
+<body>
+  <header>
+    <div class="largura navegacao">
+      <div class="marca"><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#2559ef"/><path d="M6 23h8l5-13 7 24 4-11h8" stroke="white" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg>Pulso<span>CLP</span></div>
+      <nav aria-label="Controles do jogo">
+        <div class="pontos"><i data-ico="estrela"></i><span id="placar">0 pts</span></div>
+        <button id="fases" aria-label="Fases"><i data-ico="grade"></i><span>Fases</span></button>
+        <button id="guia" aria-label="Guia do CLP"><i data-ico="livro"></i><span>Guia do CLP</span></button>
+        <button id="som" aria-label="Desativar som" title="Desativar som"><i data-ico="som"></i></button>
+      </nav>
+    </div>
+  </header>
+  <main class="largura">
+    <div class="resumo">
+      <div>
+        <div class="linhaFase"><span id="numero"></span><div id="progresso" aria-hidden="true"></div></div>
+        <h1 id="titulo"></h1>
+        <p id="objetivo"></p>
+      </div>
+      <button id="dica"><i data-ico="lampada"></i> Dica</button>
+    </div>
+    <div class="jogo">
+      <section class="painel fabrica" aria-label="Simulador da fábrica">
+        <div class="cenario">
+          <div id="arte"></div>
+          <div class="hud">
+            <span id="situacao" role="status">Em espera</span>
+            <span id="contagem"><i data-ico="caixa"></i><b id="lote"></b></span>
+          </div>
+          <div id="resultado" hidden></div>
+        </div>
+        <div class="sinais" id="sinais"></div>
+      </section>
+      <section class="painel editor" aria-label="Programação">
+        <div class="topo"><h2><i data-ico="chip"></i> Lógica do CLP</h2><button id="limpar" title="Limpar programa" aria-label="Limpar programa"><i data-ico="limpar"></i></button></div>
+        <div id="programa"></div>
+        <div class="acoes">
+          <button class="primario" id="testar"></button>
+          <button id="passo"></button>
+        </div>
+      </section>
+    </div>
+    <div class="mensagem" id="mensagem" role="status" hidden></div>
+    <footer><span>Orlando Júnior Brito da Silva</span><button id="sobre"><i data-ico="codigo"></i> Como o jogo funciona</button></footer>
+  </main>
+  <dialog id="modal" aria-labelledby="assunto">
+    <div class="barra"><h2 id="assunto"></h2><button aria-label="Fechar" id="fechar"><i data-ico="x"></i></button></div>
+    <div id="conteudo"></div>
+  </dialog>
+  <noscript>Ative o JavaScript do navegador para jogar.</noscript>
+</body>
+</html>
